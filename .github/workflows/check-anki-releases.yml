@@ -36,8 +36,8 @@ jobs:
       - name: Check current version in README
         id: current-version
         run: |
-          # Extract current version from README.md
-          CURRENT_VERSION=$(grep -o 'myflow/anki-sync-server:[0-9]\+\.[0-9]\+\.[0-9]\+' README.md | head -1 | cut -d':' -f2)
+          # Extract current version from README.md (Anki versions are YY.MM or YY.MM.PATCH)
+          CURRENT_VERSION=$(grep -o 'myflow/anki-sync-server:[0-9]\+\.[0-9]\+\(\.[0-9]\+\)\?' README.md | head -1 | cut -d':' -f2)
           if [ -z "$CURRENT_VERSION" ]; then
             echo "Failed to extract current version from README.md"
             exit 1
